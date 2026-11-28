@@ -1,0 +1,24 @@
+[package]
+name = "ankikobo"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Small CLI around Anki's own Rust engine, so a Kobo can review and sync with AnkiWeb"
+
+[dependencies]
+anki = { path = "../vendor/anki/rslib", features = ["rustls"] }
+anki_proto = { path = "../vendor/anki/rslib/proto" }
+reqwest = { version = "0.12.20", default-features = false, features = ["rustls-tls-webpki-roots"] }
+tokio = { version = "1.45", features = ["rt-multi-thread"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+anyhow = "1.0.98"
+
+[profile.release]
+# Speed over size: the binary is mapped lazily, so size barely affects
+# start-up, while a first full sync on a slow e-reader CPU benefits from -O3.
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"

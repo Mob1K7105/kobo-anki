@@ -1,0 +1,6 @@
+vendor/
+ankikobo/target/
+dist/
+*.anki2
+ankikobo/target-arm/
+.bench/

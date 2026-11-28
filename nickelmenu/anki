@@ -1,0 +1,8 @@
+# Anki shortcut for NickelMenu (installed by kobo-anki).
+# Opens KOReader straight into your Anki decks; closing the deck list
+# returns to the Kobo home screen. The marker file tells the plugin to do
+# this once (a KOReader restart later on gives plain KOReader). KOReader
+# starts in an empty folder so it doesn't load the last book or the library
+# cover grid first. The Anki helper is started first, so it opens your
+# collection while KOReader is still starting up.
+menu_item :main :Anki :cmd_spawn :quiet :D=/mnt/onboard/.adds/koreader; touch /tmp/ankikobo-autostart; mv -f $D/anki/helper.log $D/anki/helper.log.old 2>/dev/null; $D/plugins/ankikobo.koplugin/bin/ankikobo --dir $D/anki serve --socket /tmp/ankikobo.sock --idle 600 --warm >$D/anki/helper.log 2>&1 & exec $D/koreader.sh $D/anki/launch

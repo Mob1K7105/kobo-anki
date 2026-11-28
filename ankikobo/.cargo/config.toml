@@ -1,0 +1,12 @@
+[env]
+# Anki's build scripts find this file with a path that newer Cargo breaks;
+# pin it to one fixed place that both anki_proto (writer) and anki (reader) use.
+DESCRIPTORS_BIN = { value = "target/anki_descriptors.bin", relative = true }
+
+# Compile-time defaults for the bundled SQLite (Anki never overrides these):
+# - WAL_SYNCHRONOUS=1 (NORMAL): don't fsync the journal on every answer. On a
+#   Kobo's FAT-formatted flash each fsync costs tens of ms. The database stays
+#   consistent; only the last few answers could be lost on a sudden power cut,
+#   and the plugin closes the collection (a checkpoint, with fsync) on sleep.
+# - MEMSTATUS=0: skip SQLite's global memory accounting (a mutex per malloc).
+LIBSQLITE3_FLAGS = "-DSQLITE_DEFAULT_WAL_SYNCHRONOUS=1 -DSQLITE_DEFAULT_MEMSTATUS=0"
